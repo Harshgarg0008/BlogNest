@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      width: 100vw;
+      background: linear-gradient(120deg, #1a1a1e 0%, #232326 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+    .logo {
+      position: fixed;
+      top: 36px;
+      left: 48px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #fff;
+      background: linear-gradient(120deg, #fff 70%, #999 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      z-index: 2;
+      text-shadow: 0 4px 28px #000a, 0px 0px 2px #fff;
+      pointer-events: none;
+    }
+    .flex-center {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .bg-shape {
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 390px;
+      height: 390px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      filter: blur(15px);
+      z-index: 0;
+    }
+    .login-container {
+      position: relative;
+      width: 380px;
+      padding: 44px 36px 36px 36px;
+      background: rgba(40, 40, 46, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 6px 36px 0 #000c;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatUp 1.5s ease;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    h2 {
+      margin-bottom: 34px;
+      font-size: 1.7rem;
+      color: #fff;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .input-group {
+      margin-bottom: 22px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    label {
+      margin-bottom: 7px;
+      color: #dadada;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .input-box {
+      width: 100%;
+      padding: 12px 6px;
+      border: 1.5px solid #313139;
+      background: rgba(29,29,33,0.95);
+      color: #fff;
+      border-radius: 7px;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      transition: border 0.13s;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .input-box:focus {
+      border: 1.5px solid #888;
+      background: rgba(40,40,46,1);
+    }
+    .password-group {
+      position: relative;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 38px;
+      cursor: pointer;
+      color: #bbb;
+      font-size: 1.2em;
+      transition: color 0.2s;
+      user-select: none;
+    }
+    .toggle-password:hover {
+      color: #fff;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px 0;
+      background: linear-gradient(90deg, #fff 50%, #bdbdbd 100%);
+      color: #232326;
+      font-size: 16.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(255,255,255,0.04);
+      margin-top: 16px;
+      transition: background .19s, color .19s;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, #232326 20%, #fff 70%);
+      color: #fff;
+    }
+    #errorMsg {
+      color: #ff4242;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 15px;
+      min-height: 22px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    @media (max-width: 570px) {
+      .login-container { width: 97vw; padding: 28px 3vw; }
+      .logo { left: 18px; top: 16px; font-size: 1.25rem; }
+      .bg-shape { left: -110px; top: -110px; width: 220px; height: 220px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">BlogNest</div>
+  <div class="flex-center">
+    <div class="bg-shape"></div>
+    <div class="login-container">
+      <form id="loginForm" autocomplete="off">
+        <h2>Admin Login</h2>
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" class="input-box" id="username" name="username" required />
+        </div>
+        <div class="input-group password-group">
+          <label for="password">Password</label>
+          <input type="password" class="input-box" id="password" name="password" required />
+          <span class="toggle-password" id="togglePassword">&#128065;</span>
+        </div>
+        <button type="submit">Login</button>
+        <p id="errorMsg"></p>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const pw = document.getElementById('password');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        this.style.color = '#fff';
+      } else {
+        pw.type = 'password';
+        this.style.color = '#bbb';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (username === '' || password === '') {
+        errorMsg.textContent = 'Both fields are required!';
+        errorMsg.style.color = '#ff4242';
+        return;
+      }
+
+      if (username === 'admin' && password === 'admin123') {
+        errorMsg.textContent = 'Login successful!';
+        errorMsg.style.color = '#85ff9f';
+
+        setTimeout(() => {
+          window.location.href = 'afterlogin2.html';
+        }, 800);
+      } else {
+        errorMsg.textContent = 'Invalid credentials.';
+        errorMsg.style.color = '#ff4242';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Blogs - BlogNest</title>
+  <style>
+    body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b0b0b; 
+  margin: 0;
+  padding: 20px;
+  color: #111;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  color: #000;
+  animation: fadeInDown 1s ease;
+}
+
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  animation-delay: 0.5s;
+}
+
+.blog-card {
+  background: #fff; 
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease-in-out; 
+  transform: scale(1); 
+  opacity: 1; 
+  animation: fadeUp 0.8s forwards;
+}
+
+.blog-card:hover {
+  transform: scale(1.15);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25); 
+  z-index: 5;
+}
+
+.blog-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #000; 
+}
+
+.blog-author {
+  font-size: 14px;
+  color: #444; 
+  margin-bottom: 8px;
+}
+
+.blog-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  background: #eee;
+  color: #000;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.blog-description {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #444;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+  </style>
+  
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='afterlogin.html'">⬅ Back</button>
+  <h1 style="color: white;">All Blogs</h1>
+  <div class="blogs-grid" id="blogsGrid"></div>
+
+  <script>
+    const blogs = [
+      { title: "How to Start a Blog in 2025", author: "GodsWill Khoji", description: "Step-by-step guide to get your blog off the ground and grow an audience.", category: "Technology" },
+      { title: "The Ultimate Guide to SEO", author: "Harsh Garg", description: "Boost your blog’s visibility with proven SEO strategies that work.", category: "Technology" },
+      { title: "AI and Blogging: The Future", author: "Ritika Mehta", description: "Exploring how AI tools are changing content creation.", category: "Technology" },
+      { title: "Top 10 Tools for Bloggers", author: "Kunal Sharma", description: "Essential software and apps every blogger should use.", category: "Technology" },
+      { title: "Cybersecurity for Writers", author: "Neeraj Gupta", description: "How to keep your blog safe from hackers.", category: "Technology" },
+  
+      { title: "Top 10 Writing Tips for Bloggers", author: "Harsh Chaudhary", description: "Improve your writing skills with these essential tips.", category: "Lifestyle" },
+      { title: "Building a Community Around Your Blog", author: "Sindhwani Praneel", description: "Learn how to engage readers and create a loyal following.", category: "Lifestyle" },
+      { title: "Minimalist Lifestyle Hacks", author: "Ananya Jain", description: "Practical tips to simplify your everyday life.", category: "Lifestyle" },
+      { title: "Balancing Blogging and Work", author: "Arjun Malhotra", description: "How to manage blogging with a busy schedule.", category: "Lifestyle" },
+      { title: "The Rise of Digital Wellness", author: "Pooja Sethi", description: "Why screen breaks and mindfulness matter today.", category: "Lifestyle" },
+  
+
+      { title: "Exploring the Alps on a Budget", author: "Harshit Rajput", description: "A guide to experiencing the Alps without breaking the bank.", category: "Travel" },
+      { title: "Top 5 Beaches to Visit in 2025", author: "Harshit Ahlawat", description: "Sun, sand, and serenity at these must-visit beaches.", category: "Travel" },
+      { title: "Backpacking Through Europe", author: "Manya Kapoor", description: "Affordable routes for solo travelers in Europe.", category: "Travel" },
+      { title: "Digital Nomad Hotspots", author: "Rohit Arora", description: "Best cities for remote workers and bloggers in 2025.", category: "Travel" },
+      { title: "Hidden Gems of South America", author: "Sneha Nair", description: "Underrated places you must visit in South America.", category: "Travel" },
+  
+
+      { title: "The Future of Plant-Based Diets", author: "Harsh Popli", description: "Why more people are switching to plant-based lifestyles.", category: "Food" },
+      { title: "10 Easy Recipes for Beginners", author: "Atishya Jain", description: "Cook delicious meals without needing expert skills.", category: "Food" },
+      { title: "Street Food Delights", author: "Ravi Bhatia", description: "Exploring the best street food around the globe.", category: "Food" },
+      { title: "Baking 101: Beginner’s Guide", author: "Sonal Kapoor", description: "Start baking with these simple, tasty recipes.", category: "Food" },
+      { title: "Healthy Meal Prep Ideas", author: "Arvind Yadav", description: "Plan and cook meals for the week without stress.", category: "Food" },
+  
+
+      { title: "Daily Yoga Routine for Beginners", author: "Abhinav Thakur", description: "Start your day with a 20-minute yoga flow for better health.", category: "Health" },
+      { title: "Top 7 Superfoods You Should Try", author: "Karan Singh", description: "Boost your immunity with these amazing superfoods.", category: "Health" },
+      { title: "Meditation for Stress Relief", author: "Priya Nanda", description: "Simple meditation practices to reduce anxiety.", category: "Health" },
+      { title: "The Importance of Sleep", author: "Dr. Aman Sharma", description: "How sleep quality impacts your mental and physical health.", category: "Health" },
+      { title: "Staying Fit at Home", author: "Tanvi Desai", description: "Home workouts that require no special equipment.", category: "Health" },
+    ];
+  
+    const blogsGrid = document.getElementById("blogsGrid");
+  
+    blogs.forEach((blog, index) => {
+      const card = document.createElement("div");
+      card.className = "blog-card";
+      card.style.animationDelay = `${index * 0.1}s`; 
+      card.innerHTML = `
+        <div class="blog-title">${blog.title}</div>
+        <div class="blog-author">By ${blog.author}</div>
+        <div class="blog-category">${blog.category}</div>
+        <div class="blog-description">${blog.description}</div>
+      `;
+      blogsGrid.appendChild(card);
+    });
+  </script>
+  
+</body>
+</html>
+
+

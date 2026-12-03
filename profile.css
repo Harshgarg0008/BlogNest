@@ -1,0 +1,152 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0d1117;
+  color: #e6edf3;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 40px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  background: #161b22;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #30363d;
+}
+
+.profile-pic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid #30363d;
+  object-fit: cover;
+}
+
+.profile-right {
+  flex: 1;
+}
+
+.profile-info h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.profile-info p {
+  margin: 5px 0;
+  color: #8b949e;
+}
+
+.button-group {
+  margin-top: 15px;
+}
+
+.btn {
+  display: inline-block;
+  margin: 5px 5px 0 0;
+  padding: 8px 14px;
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background-color: #30363d;
+}
+
+.delete {
+  background-color: #b62324;
+  border: 1px solid #da3633;
+}
+
+.delete:hover {
+  background-color: #da3633;
+}
+
+#formSection {
+  margin-top: 10px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+#formSection h2 {
+  margin-top: 0;
+  color: #58a6ff;
+}
+
+#formSection label {
+  display: block;
+  margin: 10px 0 5px;
+}
+
+#formSection input,
+#formSection textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #fff;
+  font-size: 14px;
+}
+
+#formSection textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 🔹 Back Button Styling */
+.back-btn {
+  display: block;
+  margin-top: 15px;
+  padding: 8px 16px;
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  width: 100%; 
+}
+
+.back-btn:hover {
+  background-color: #30363d;
+}
+
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+
+
+
+
+  
+  
+  
+  
